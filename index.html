@@ -3,36 +3,53 @@
 <head>
 <style>
   body {
+    margin: 0;
+    padding: 0;
     display: flex;
     justify-content: center;
     align-items: center;
     height: 100vh;
-    background-color: #282c33;
-    color: white;
-    font-family: Arial, sans-serif;
+    background-color: #1a1a2e;
+    font-family: 'Courier New', monospace;
+    overflow: hidden;
+  }
+  .gear-container {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    opacity: 0.15;
+    animation: spin 20s linear infinite;
+  }
+  .gear {
+    width: 100%;
+    height: 100%;
+    border: 15px dashed #4e4e6a;
+    border-radius: 50%;
+    box-sizing: border-box;
+  }
+  @keyframes spin {
+    100% { transform: rotate(360deg); }
   }
   #clock {
-    font-size: 48px;
+    font-size: 60px;
     font-weight: bold;
+    color: #e94560;
+    z-index: 1;
+    text-shadow: 0 0 20px rgba(233, 69, 96, 0.5);
   }
 </style>
 </head>
 <body>
 
+<div class="gear-container">
+  <div class="gear"></div>
+</div>
 <div id="clock">00:00:00</div>
 
 <script>
   function showTime() {
     let date = new Date();
-    let h = date.getHours();
-    let m = date.getMinutes();
-    let s = date.getSeconds();
-    
-    h = h < 10 ? "0" + h : h;
-    m = m < 10 ? "0" + m : m;
-    s = s < 10 ? "0" + s : s;
-    
-    let time = h + ":" + m + ":" + s;
+    let time = date.toTimeString().split(' ')[0];
     document.getElementById("clock").innerText = time;
     setTimeout(showTime, 1000);
   }
